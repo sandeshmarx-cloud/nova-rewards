@@ -4,15 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>NOVA Rewards</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#080d18">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NOVA">
 </head>
 <body>
 
+<!-- LOGIN SCREEN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <div class="logo">NOVA<span>.</span></div>
@@ -25,51 +23,63 @@
     <input type="password" id="password" placeholder="Password">
 
     <button onclick="signup()">Create Account</button>
+    <button onclick="login()">Login</button>
+    <button onclick="resetPassword()">Forgot Password?</button>
 
     <p class="login-note">Your rewards journey begins here.</p>
   </div>
 </div>
 
-  <header class="topbar">
-    <div class="logo">NOVA<span>.</span></div>
-    <div class="profile" id="profileName">N</div>
-    <button class="logout-btn" onclick="logout()">Logout ↗</button>
-  </header>
+<!-- HEADER -->
+<header class="topbar">
+  <div class="logo">NOVA<span>.</span></div>
+  <div class="profile" id="profileName">N</div>
+  <button class="logout-btn" onclick="logout()">Logout ↗</button>
+</header>
 
-  <main>
+<main>
+
+  <!-- HOME PAGE -->
+  <section id="homePage">
+
     <section class="welcome">
       <p>WELCOME BACK</p>
       <h1>Earn more.<br><span>Live better.</span></h1>
       <p class="subtitle">Your rewards journey starts here.</p>
     </section>
 
+    <!-- MAIN WALLET CARD -->
     <section class="wallet">
       <div class="wallet-head">
         <span>YOUR BALANCE</span>
         <p>🪙 <span id="coins">0</span> NOVA Coins</p>
         <span>✦ NOVA WALLET</span>
       </div>
+
       <h2>₹ <span id="balance">0.00</span></h2>
+
       <div class="wallet-bottom">
         <span>Available rewards</span>
         <button onclick="showWallet()">View wallet ↗</button>
       </div>
     </section>
 
-  <section class="stats">
-  <div class="stat" onclick="openTask('Daily Check-in')">
-    <span>✦</span>
-    <h3>Daily Rewards</h3>
-    <p>Check in & earn</p>
-  </div>
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat" onclick="openTask('Daily Check-in')">
+        <span>✦</span>
+        <h3>Daily Rewards</h3>
+        <p>Check in & earn</p>
+      </div>
 
-  <div class="stat" onclick="showEarnPage()">
-    <span>◈</span>
-    <h3>Earn Coins</h3>
-    <p>Explore tasks</p>
-  </div>
-</section>
+      <div class="stat" onclick="showEarnPage()">
+        <span>◈</span>
+        <h3>Earn Coins</h3>
+        <p>Explore tasks</p>
+      </div>
+    </section>
 
+    <!-- EXPLORE REWARDS -->
     <section class="section">
       <div class="section-head">
         <h2>Explore rewards</h2>
@@ -94,184 +104,222 @@
         <b>Explore ↗</b>
       </div>
 
-     <div class="task" onclick="openReferral()">
+      <div class="task" onclick="openReferral()">
         <div class="task-icon">♙</div>
         <div class="task-info">
           <h3>Refer & Earn</h3>
           <p>Invite your friends</p>
         </div>
-        <div class="wallet referral-card">
-  <h3>✦ NOVA REFERRAL</h3>
-  <p>Invite friends and grow your rewards.</p>
-
-  <div class="referral-code">
-    <span id="referralCode">NOVA2026</span>
-  </div>
-
-  <button onclick="copyReferral()">Copy Referral Code ↗</button>
-  <button onclick="shareReferral()">Share with Friends ↗</button>
-  <p id="referralMessage"></p>
-  <div class="referral-stats">
-  <div>
-    <h2 id="totalReferrals">0</h2>
-    <p>Total Referrals</p>
-  </div>
-
-  <div>
-    <h2 id="referralRewards">0</h2>
-    <p>Bonus Coins</p>
-  </div>
-</div>
-</div>
         <b>Bonus ↗</b>
       </div>
     </section>
-    
-<section class="section" id="earnPage" style="display:none;">
 
-  <div class="section-head">
-    <h2>Earn Rewards</h2>
-    <span>NOVA EARN</span>
-  </div>
+    <!-- REFERRAL -->
+    <section class="section">
+      <div class="wallet referral-card">
+        <h3>✦ NOVA REFERRAL</h3>
+        <p>Invite friends and grow your rewards.</p>
 
-  <div class="wallet">
-    <div class="wallet-head">
-      <span>YOUR NOVA COINS</span>
-      <span>✦ REWARDS</span>
+        <div class="referral-code">
+          <span id="referralCode">Loading...</span>
+        </div>
+
+        <button onclick="copyReferral()">Copy Referral Code ↗</button>
+        <button onclick="shareReferral()">Share with Friends ↗</button>
+        <button onclick="copyReferralLink()">
+  Copy Referral Link ↗
+</button>
+
+<p id="referralLinkMessage"></p>
+
+        <p id="referralMessage"></p>
+
+        <div class="referral-stats">
+          <div>
+            <h2 id="totalReferrals">0</h2>
+            <p>Total Referrals</p>
+          </div>
+
+          <div>
+            <h2 id="referralRewards">0</h2>
+            <p>Bonus Coins</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- EARN PAGE -->
+  <section class="section" id="earnPage" style="display:none;">
+
+    <div class="section-head">
+      <h2>Earn Rewards</h2>
+      <span>NOVA EARN</span>
     </div>
-    <h2>🪙 <span id="earnCoins">0</span></h2>
-    <p>Complete activities and collect rewards.</p>
-  </div>
 
-  <div class="task" onclick="openTask('Daily Check-in')">
-    <div class="task-icon">☀</div>
-    <div class="task-info">
-      <h3>Daily Check-in</h3>
-      <p>Claim your daily reward</p>
+    <div class="wallet">
+      <div class="wallet-head">
+        <span>YOUR NOVA COINS</span>
+        <span>✦ REWARDS</span>
+      </div>
+      <h2>🪙 <span id="earnCoins">0</span></h2>
+      <p>Complete activities and collect rewards.</p>
     </div>
-    <b>+10 Coins</b>
-  </div>
 
-  <div class="task" onclick="openTask('Play & Earn')">
-    <div class="task-icon">🎮</div>
-    <div class="task-info">
-      <h3>Play & Earn</h3>
-      <p>Discover games</p>
+    <div class="task" onclick="openTask('Daily Check-in')">
+      <div class="task-icon">☀</div>
+      <div class="task-info">
+        <h3>Daily Check-in</h3>
+        <p>Claim your daily reward</p>
+      </div>
+      <b>+10 Coins</b>
     </div>
-    <b>Explore ↗</b>
-  </div>
 
-  <div class="task" onclick="openReferral()">
-    <div class="task-icon">♙</div>
-    <div class="task-info">
-      <h3>Refer Friends</h3>
-      <p>Invite your friends</p>
+    <div class="task" onclick="openTask('Play & Earn')">
+      <div class="task-icon">🎮</div>
+      <div class="task-info">
+        <h3>Play & Earn</h3>
+        <p>Discover games</p>
+      </div>
+      <b>Explore ↗</b>
     </div>
-    <b>Invite ↗</b>
-  </div>
-</section>
 
-<section id="walletPage" style="display:none;">
-  <div class="section-head">
-    <h2>My Wallet</h2>
-    <span>NOVA VAULT</span>
-  </div>
-
-  <div class="wallet">
-    <div class="wallet-head">
-      <span>AVAILABLE BALANCE</span>
-      <span>✦ NOVA</span>
+    <div class="task" onclick="openReferral()">
+      <div class="task-icon">♙</div>
+      <div class="task-info">
+        <h3>Refer Friends</h3>
+        <p>Invite your friends</p>
+      </div>
+      <b>Invite ↗</b>
     </div>
-    <h2>₹ <span id="cashBalance">0.00</span></h2>
-    <p>Your total rewards balance</p>
-  </div>
 
-  <div class="wallet">
-    <p>YOUR NOVA COINS</p>
-    <h2>🪙 <span id="walletCoins">0</span></h2>
-    <p>Keep earning more rewards</p>
-  </div>
+  </section>
 
-  <div class="wallet">
-    <h3>✦ Withdraw Funds</h3>
-    <p>Request your eligible rewards through UPI.</p>
+  <!-- WALLET PAGE -->
+  <section id="walletPage" style="display:none;">
 
-    <input
-      type="text"
-      id="upiId"
-      placeholder="Enter UPI ID (example@upi)"
-    >
-
-    <input
-      type="number"
-      id="withdrawAmount"
-      placeholder="Enter amount (₹)"
-      min="1"
-    >
-
-    <button onclick="requestWithdrawal()">
-      Request Withdrawal ↗
-    </button>
-
-    <p id="withdrawMessage"></p>
-  </div>
-
-  <div class="wallet">
-    <h3>Transaction History</h3>
-    <div id="transactionHistory">
-      <p style="color:#888;">No transactions yet.</p>
+    <div class="section-head">
+      <h2>My Wallet</h2>
+      <span>NOVA VAULT</span>
     </div>
+
+    <div class="wallet">
+      <div class="wallet-head">
+        <span>AVAILABLE BALANCE</span>
+        <span>✦ NOVA</span>
+      </div>
+      <h2>₹ <span id="cashBalance">0.00</span></h2>
+      <p>Your total rewards balance</p>
+    </div>
+
+    <div class="wallet">
+      <p>YOUR NOVA COINS</p>
+      <h2>🪙 <span id="walletCoins">0</span></h2>
+      <p>Keep earning more rewards</p>
+    </div>
+
+    <!-- CONVERT COINS -->
+    <div class="wallet">
+      <h3>✦ Convert Coins</h3>
+      <p>100 NOVA Coins = ₹1</p>
+      <p>Convert your earned coins into wallet balance.</p>
+
+      <button onclick="convertCoins()">
+        Convert Coins ↗
+      </button>
+
+      <p id="convertMessage"></p>
+    </div>
+
+    <!-- WITHDRAW FUNDS -->
+    <div class="wallet">
+      <h3>✦ Withdraw Funds</h3>
+      <p>Request your eligible rewards through UPI.</p>
+
+      <input
+        type="text"
+        id="upiId"
+        placeholder="Enter UPI ID (example@upi)"
+      >
+
+      <input
+        type="number"
+        id="withdrawAmount"
+        placeholder="Enter amount (₹)"
+        min="1"
+      >
+
+      <button onclick="requestWithdrawal()">
+        Request Withdrawal ↗
+      </button>
+
+      <p id="withdrawMessage"></p>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="wallet">
+      <h3>Transaction History</h3>
+
+      <div id="transactionHistory">
+        <p style="color:#888;">No transactions yet.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROFILE PAGE -->
+  <section id="profilePage" style="display:none;">
+
+    <div class="section-head">
+      <h2>My Profile</h2>
+      <span>NOVA MEMBER</span>
+    </div>
+
+    <div class="wallet profile-card">
+      <div class="profile-avatar">✦</div>
+      <h2 id="profileFullName">NOVA USER</h2>
+      <p>Premium Member</p>
+    </div>
+
+    <div class="wallet">
+      <h3>Account Overview</h3>
+      <p>Total NOVA Coins</p>
+      <h2>🪙 <span id="profileCoins">0</span></h2>
+      <p>Member ID: <span id="memberId">NOVA-2026</span></p>
+    </div>
+
+    <div class="wallet">
+      <h3>Account Settings</h3>
+      <button onclick="logout()">Logout ↗</button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="navbar">
+  <div class="active" onclick="showHomePage()">
+    ⌂<small>Home</small>
   </div>
-</section>
 
-</section>
-<!-- NOVA PROFILE PAGE -->
-<section id="profilePage" style="display:none;">
-
-  <div class="section-head">
-    <h2>My Profile</h2>
-    <span>NOVA MEMBER</span>
+  <div onclick="showEarnPage()">
+    ◈<small>Earn</small>
   </div>
 
-  <div class="wallet profile-card">
-    <div class="profile-avatar">✦</div>
-    <h2 id="profileFullName">NOVA USER</h2>
-    <p>Premium Member</p>
+  <div onclick="showWalletPage()">
+    ▣<small>Wallet</small>
   </div>
 
-  <div class="wallet">
-    <h3>Account Overview</h3>
-    <p>Total NOVA Coins</p>
-    <h2>🪙 <span id="profileCoins">0</span></h2>
-    <p>Member ID: <span id="memberId">NOVA-2026</span></p>
+  <div onclick="showProfilePage()">
+    ♙<small>Profile</small>
   </div>
+</nav>
 
-  <div class="wallet">
-    <h3>Account Settings</h3>
-    <button onclick="logout()">Logout ↗</button>
-  </div>
+<!-- JAVASCRIPT -->
+<script src="app.js"></script>
+<script type="module" src="firebase-auth.js"></script>
 
-</section>
-  </main>
-
-  <nav class="navbar">
-    <div class="active" onclick="showHomePage()">⌂<small>Home</small></div>
-   <div onclick="showEarnPage()">◈<small>Earn</small></div>
-    <div onclick="showWalletPage()">▣<small>Wallet</small></div>
-    <div onclick="showProfilePage()">♙<small>Profile</small></div>
-  </nav>
-
-  <script src="app.js"></script>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("NOVA App Ready"))
-      .catch(error => console.log(error));
-  });
-}
-</script>
-  
 </body>
 </html>
