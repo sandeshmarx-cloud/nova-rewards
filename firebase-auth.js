@@ -6,7 +6,8 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   signInWithEmailAndPassword,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
@@ -31,7 +32,30 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+// AUTO LOAD USER DATA ON PAGE REFRESH
+onAuthStateChanged(auth, async function(user) {
+  if (!user) return;
 
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userDoc = await getDoc(userRef);
+
+    if (userDoc.exists()) {
+      const savedData = userDoc.data();
+
+      if (window.novaApplyData) {
+        window.novaApplyData(savedData);
+      }
+
+      localStorage.setItem(
+        "novaUser",
+        savedData.name || user.displayName || "NOVA USER"
+      );
+    }
+  } catch (error) {
+    console.error("User data loading failed:", error);
+  }
+});
 // SAVE USER DATA
 window.novaSaveData = async function(data) {
   const user = auth.currentUser;
