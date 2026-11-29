@@ -82,7 +82,7 @@ window.signup = async function() {
     await updateProfile(result.user, {
       displayName: name
     });
-
+const referredBy = localStorage.getItem("novaPendingReferral") || "";
     const userData = {
       name: name,
       email: email,
@@ -90,13 +90,14 @@ window.signup = async function() {
       balance: 0,
       lastCheckin: "",
       referralCode: "NOVA" + result.user.uid.slice(0, 6).toUpperCase(),
+      referredBy: referredBy || ""
     };
 
     await setDoc(
       doc(db, "users", result.user.uid),
       userData
     );
-
+localStorage.removeItem("novaPendingReferral");
     localStorage.setItem("novaUser", name);
     localStorage.setItem("novaCheckin", "");
 

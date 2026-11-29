@@ -549,4 +549,26 @@ function copyReferralLink() {
     message.innerText = link;
   }
 }
+// ==========================================
+// NOVA REFERRAL SYSTEM - FREE DEMO
+// ==========================================
 
+// SAVE REFERRAL CODE FROM LINK
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const refCode = params.get("ref");
+
+  if (refCode && !localStorage.getItem("novaUser")) {
+    localStorage.setItem("novaPendingReferral", refCode);
+  }
+})();
+
+// GET PENDING REFERRAL CODE
+function getPendingReferral() {
+  return localStorage.getItem("novaPendingReferral") || "";
+}
+
+// CLEAR REFERRAL CODE
+function clearPendingReferral() {
+  localStorage.removeItem("novaPendingReferral");
+}
